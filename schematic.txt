@@ -1,0 +1,69 @@
+                                 +-------------------------+
+                                 |       Arduino Uno       |
+                                 |                         |
+                                 |  +5V            GND     |
+                                 |  |               |      |
+                 +---------------+--+---------------+-------+--------------------+
+                 |                    |                        |                    |
+           [ESC Frente-Esquerda]  [ESC Frente-Direita]    [ESC Traseira-Esquerda]  [ESC Traseira-Direita]
+            |                          |                        |                        |
+         [Pino 3]                   [Pino 5]                [Pino 6]                [Pino 9]
+            |                          |                        |                        |
+            |                          |                        |                        |
+        +---+---+                   +---+---+                +---+---+                +---+---+
+        | Servo |                   | Servo |                | Servo |                | Servo |
+        | ESC 1 |                   | ESC 2 |                | ESC 3 |                | ESC 4 |
+        +-------+                   +-------+                +-------+                +-------+
+            |                          |                        |                        |
+            +--------------------------+------------------------+------------------------+
+                                     |                                  |
+                            [Potenciômetro de Aceleração]         [Pino A0] (Analog Input)
+                                       |
+                                 [Pino GND & VCC]
+
+
+
+
+Connection Description:
+
+Arduino Uno: The microcontroller that controls the ESCs and the potentiometer.
+
+Pin 3: Controls the Front-Left ESC.
+
+Pin 5: Controls the Front-Right ESC.
+
+Pin 6: Controls the Rear-Left ESC.
+
+Pin 9: Controls the Rear-Right ESC.
+
+Pin A0: Reads the value of the acceleration potentiometer, which ranges from 0 to 1023 (analog input).
+
+ESCs (Electronic Speed Controllers):
+
+They are responsible for controlling the speed of the drone's motors.
+
+Each ESC is controlled by a PWM (Pulse Width Modulation) signal sent by the Arduino pins.
+
+Each ESC is connected to a specific motor of the drone: Front-Left, Front-Right, Rear-Left, and Rear-Right.
+
+Acceleration Potentiometer:
+
+The potentiometer is used to control the acceleration of the drone.
+
+The value read from the potentiometer ranges from 0 to 1023 (Arduino scale), and is mapped to the range of 1000 to 2000 microseconds, which corresponds to the PWM signals for the ESCs.
+
+Component Details:
+
+Servo (ESCs): These servos are actually ESCs, and are used to control the motor power. They are powered by the PWM output from the Arduino.
+
+Power Connections:
+
+Each ESC and the potentiometer must be powered with the appropriate VCC and GND.
+
+The Arduino can provide 5V power to the potentiometer, but the ESCs usually have a separate power supply (often from the drone's battery) to provide sufficient power for the motors.
+
+Additional Explanation:
+
+The code reads the position of the potentiometer, converts this reading to a PWM value between 1000 and 2000 microseconds, and sends this signal to all ESCs, adjusting the acceleration of all drone motors simultaneously.
+
+Initial Calibration: The code sends a 1000 microsecond signal (minimum signal) to the ESCs at the beginning, to calibrate them and prepare them for arming (ready to operate).
